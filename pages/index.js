@@ -1,19 +1,75 @@
 import Head from "next/head";
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
-import styles from "@/styles/Home.module.css";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import axios from "axios";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// TO-DO 
+// design the home with a better navbar and also design a footer
 
 export default function Home() {
+  const host = "http://localhost:5000";
+let caption = "From intimate ceremonies to grand receptions, our wooden chairs add warmth and elegance to every occasion."
+let title = "The Hunt Continues: Defending Champions RCB Storm Into Back-to-Back IPL Finals!"
+  const [image, setImage] = useState()
+  const [url , setUrl] = useState()
+  const [loading, setLoading] = useState(true)
+  const [data, setData] = useState([])
+  const [datal, setDatal] = useState([])
+
+    const [lastetB, setLastetB] = useState([])
+  const [credentials, setCredentials] = useState({ title: "", content: "",  category: "",photo:"" })
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+
+  //   const result = await axios.post(
+  //     `${host}/api/create`,
+  //    {
+  //     photo:url,
+  //     content: credentials.content,
+  //     category: credentials.category,
+  //     title: credentials.title
+  //    },
+  //     {
+  //       headers: 
+  //       { "Content-Type": "multipart/form-data" ,
+  //     "Authorization":"Bearer "+localStorage.getItem("jwt")}
+  //     },
+      
+  //   );
+  //   console.log(result);
+  // };
+
+  const onChange = (e) => {
+    setCredentials({ ...credentials, [e.target.name]: e.target.value });
+  }
+
+  useEffect(() => {
+
+
+    const getUser = async () => {
+      const response = await fetch(`${host}/api/allblogs`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      const blogs = await response.json();
+      console.log(blogs)
+      setData(blogs.blogs.slice(0,2))
+setDatal(blogs.blogs)
+      setLastetB(blogs.blogs.slice(0,1))
+setLoading(false)
+
+
+
+
+    }
+    getUser()
+      .catch()
+
+  }, [])
+
   return (
     <>
       <Head>
@@ -22,67 +78,163 @@ export default function Home() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <div
-        className={`${styles.page} ${geistSans.variable} ${geistMono.variable}`}
-      >
-        <main className={styles.main}>
-          <Image
-            className={styles.logo}
-            src="/next.svg"
-            alt="Next.js logo"
-            width={100}
-            height={20}
-            priority
-          />
-          <div className={styles.intro}>
-            <h1>To get started, edit the index.js file.</h1>
-            <p>
-              Looking for a starting point or more instructions? Head over to{" "}
-              <a
-                href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Templates
-              </a>{" "}
-              or the{" "}
-              <a
-                href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Learning
-              </a>{" "}
-              center.
-            </p>
-          </div>
-          <div className={styles.ctas}>
-            <a
-              className={styles.primary}
-              href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Image
-                className={styles.logo}
-                src="/vercel.svg"
-                alt="Vercel logomark"
-                width={16}
-                height={16}
-              />
-              Deploy Now
-            </a>
-            <a
-              className={styles.secondary}
-              href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Documentation
-            </a>
-          </div>
-        </main>
-      </div>
+
+
+      {/* This page will display lastest blogs with different category's */ }
+       {/* <div>
+  
+      <input type="text" onChange={onChange} name="title" placeholder="title"/>
+      <input type="text" onChange={onChange} name="content" placeholder="content"/>
+      <input type="text" onChange={onChange} name="category" placeholder="category"/>
+          <input type="file"  onChange={(e)=>{ if(e.target.files && e.target.files.length > 0){
+      setImage(e.target.files)
+      setUrl(e.target.files[0])
+    }} }   className="dis-none" name="" id="dialog" accept="image/png, image/gif, image/jpeg" />
+</div> 
+
+
+      <div className="btn" onClick={handleSubmit}>sumbit</div> */}
+
+
+
+
+      {
+        !loading ?
+          <div className="FJC-AC-FDC">
+            <div className="w-70 ">
+              
+              <div className="FJSB-AS-FDR my-30">
+{lastetB.map(item => {
+                return (
+
+                  <Link href={`/b/${item._id}`} key={item._id} className='blogL'>
+                    <img  src={`data:image/jpeg;base64,${item.photo}`} alt="" />
+                    <div className="FS-1_5R my-10">{title}</div>
+                    <div className="c-808080">{caption}</div>
+                  </Link>
+                )
+              })}
+
+<div className="ml-40 bg-fff ">
+
+
+
+  <div>
+    <h1 className="b-d5c4a8 p-15">Most read</h1>
+
+
+
+  </div>
+
+
+  <div>
+    {datal.map(item => {
+                return (
+
+                  <Link href={`/b/${item._id}`} key={item._id} className=' hQLC'>
+                    <div className="w-70 px-10">{title}</div>
+                    <img className="ml-15" height="70"width="120" src={`data:image/jpeg;base64,${item.photo}`} alt="" />
+                  </Link>
+                )
+              })}
+  </div>
+</div>
+
+
+              </div>
+
+
+
+<div className="FJSB-AS-FDR blogMParent">
+  {data.map(item => {
+                return (
+
+                  <Link href={`/b/${item._id}`} key={item._id} className='blogM'>
+                    <img  src={`data:image/jpeg;base64,${item.photo}`} alt="" />
+                    <div className="FS-1_1R my-10">{title}</div>
+                    <div className="c-808080">{caption}</div>
+                  </Link>
+                )
+              })}
+</div>
+
+<div className="my-30">
+
+
+  <div className="FJC-AC-FDR mb-20">
+  <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="48"
+  height="48"
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M32 8V56" />
+  <path d="M42 18C40 14 36 12 31 12C24 12 19 16 19 22C19 29 25 31 32 33C39 35 45 37 45 44C45 50 40 54 33 54C26 54 21 51 19 46" />
+</svg>
+  <h1 className="ml-10">Finance</h1>
+</div>
+  <div className="FJSB-AS-FDR blogSParent ">
+  {datal.map(item => {
+                return (
+
+                  <Link href={`/b/${item._id}`} key={item._id} className='blogS'>
+                    <img  src={`data:image/jpeg;base64,${item.photo}`} alt="" />
+                    <div className="FS-1_1R my-10">{title}</div>
+                  </Link>
+                )
+              })}
+</div>
+</div>
+
+<div>
+
+<div className="FJC-AC-FDR mb-20">
+  <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="48"
+  height="48"
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="32" cy="32" r="26"/>
+
+  <ellipse cx="32" cy="32" rx="12" ry="26"/>
+  <ellipse cx="32" cy="32" rx="22" ry="26"/>
+
+  <ellipse cx="32" cy="32" rx="26" ry="11"/>
+  <ellipse cx="32" cy="32" rx="26" ry="20"/>
+
+  <line x1="6" y1="32" x2="58" y2="32"/>
+</svg>
+  <h1 className="ml-10">Geopolitics</h1>
+</div>
+  <div className="FJSB-AS-FDR blogSParent ">
+  {datal.map(item => {
+                return (
+
+                  <Link href={`/b/${item._id}`} key={item._id} className='blogS'>
+                    <img  src={`data:image/jpeg;base64,${item.photo}`} alt="" />
+                    <div className="FS-1_1R my-10">{title}</div>
+                  </Link>
+                )
+              })}
+</div>
+</div>
+
+
+            </div>
+          </div> : <div>hii</div>
+      }
+
     </>
-  );
+  )
 }
